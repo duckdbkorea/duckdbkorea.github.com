@@ -1,1 +1,1 @@
-# duckdbkorea.github.com
+# DuckDB Korea UGC
