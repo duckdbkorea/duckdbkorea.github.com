@@ -1,4 +1,4 @@
-# 🦆 DuckDB Korea User Group Community
+# 🦆 DuckDB Korea UGC
 
 > **대한민국 DuckDB 사용자 그룹 공식 홈페이지 (`https://duckdbkorea.github.io/`)**  
 > DuckDB.org 디자인 철학을 참고하여 최신 새소식, 핵심 기능(Friendly SQL · Duck Stack), 확장(Extensions) 상세 사용법, 국내외 응용사례, 단계별 교육 커리큘럼을 제공하며 **GitHub의 기능(Pages · Actions · Discussions · Issue Forms · Codespaces · REST API)**을 최대한 활용합니다.
@@ -50,7 +50,7 @@ GitHub에서 `duckdbkorea` 조직(또는 계정) 아래 **`duckdbkorea.github.io
 cd /Users/hmvision/duckdbkorea
 git init -b main
 git add .
-git commit -m "feat: initialize DuckDB Korea User Group Community site"
+git commit -m "feat: initialize DuckDB Korea UGC site"
 git remote add origin git@github.com:duckdbkorea/duckdbkorea.github.io.git
 git push -u origin main
 ```

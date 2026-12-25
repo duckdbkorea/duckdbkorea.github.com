@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DuckDB Korea — Live GitHub REST API Integration
+   DuckDB Korea UGC — Live GitHub REST API Integration
    - Fetches live duckdb/duckdb stars & latest releases
    - Fetches community issues (events, studies, case studies) & contributors
    - Gracefully falls back to cached/static data when offline or rate-limited

@@ -1,4 +1,4 @@
-name: Deploy DuckDB Korea to GitHub Pages
+name: Deploy DuckDB Korea UGC to GitHub Pages
 
 on:
   push:

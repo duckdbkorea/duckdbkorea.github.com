@@ -1,6 +1,6 @@
-# DuckDB Korea User Group 행동 강령 (Code of Conduct)
+# DuckDB Korea UGC 행동 강령 (Code of Conduct)
 
-DuckDB Korea User Group Community는 경험 수준, 직군, 배경에 관계없이 모든 데이터 애호가와 개발자가 안전하고 존중받는 환경에서 학습하고 교류할 수 있는 커뮤니티를 지향합니다.
+DuckDB Korea UGC는 경험 수준, 직군, 배경에 관계없이 모든 데이터 애호가와 개발자가 안전하고 존중받는 환경에서 학습하고 교류할 수 있는 커뮤니티를 지향합니다.
 
 ## 우리의 약속
 - 서로를 존중하고 건설적인 피드백을 주고받습니다.

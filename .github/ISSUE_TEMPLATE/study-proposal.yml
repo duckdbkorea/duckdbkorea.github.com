@@ -1,5 +1,5 @@
 name: "🎓 스터디 · 워크숍 · 발표 제안"
-description: "DuckDB Korea 스터디 모임, 핸즈온 워크숍, 밋업 라이트닝 토크를 제안합니다."
+description: "DuckDB Korea UGC 스터디 모임, 핸즈온 워크숍, 밋업 라이트닝 토크를 제안합니다."
 title: "[스터디/발표] "
 labels: ["study", "event"]
 body:

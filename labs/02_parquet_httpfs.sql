@@ -1,5 +1,5 @@
 -- ============================================================================
--- DuckDB Korea Hands-on Lab 02: Parquet 변환 · Window Function · ASOF JOIN
+-- DuckDB Korea UGC Hands-on Lab 02: Parquet 변환 · Window Function · ASOF JOIN
 -- 실행 방법: duckdb < labs/02_parquet_httpfs.sql
 -- ============================================================================
 

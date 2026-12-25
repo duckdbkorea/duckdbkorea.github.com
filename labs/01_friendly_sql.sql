@@ -1,5 +1,5 @@
 -- ============================================================================
--- DuckDB Korea Hands-on Lab 01: Friendly SQL 기초
+-- DuckDB Korea UGC Hands-on Lab 01: Friendly SQL 기초
 -- 실행 방법: duckdb < labs/01_friendly_sql.sql
 -- ============================================================================
 

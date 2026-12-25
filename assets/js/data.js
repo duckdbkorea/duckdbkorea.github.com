@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DuckDB Korea User Group Community — Structured Data Catalog
+   DuckDB Korea UGC — Structured Data Catalog
    Updated for DuckDB 2.0.1 LTS (2026)
    ========================================================================== */
 

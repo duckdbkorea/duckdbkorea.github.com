@@ -1,6 +1,6 @@
-# DuckDB Korea 커뮤니티 기여 가이드 (Contributing)
+# DuckDB Korea UGC 커뮤니티 기여 가이드 (Contributing)
 
-DuckDB Korea User Group 홈페이지에 기여해 주셔서 감사합니다!
+DuckDB Korea UGC 홈페이지에 기여해 주셔서 감사합니다!
 
 ## 기여할 수 있는 방법
 

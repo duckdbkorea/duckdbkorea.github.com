@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DuckDB Korea — Shared UI, Navigation, Theme, Copy, Search Modal (Cmd+K)
+   DuckDB Korea UGC — Shared UI, Navigation, Theme, Copy, Search Modal (Cmd+K)
    ========================================================================== */
 
 (function () {
@@ -13,12 +13,7 @@
   const UPSTREAM_URL = `${GH_ORIGIN}/${DATA.upstreamRepo}`;
   window.DUCKDB_KR_REPO_URL = REPO_URL;
 
-  const DUCK_SVG = `
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="9.5" cy="11.5" r="5.5" fill="currentColor"/>
-      <path d="M14.5 10.5H20.5C21.3 10.5 21.8 11.2 21.5 11.9C21.1 12.9 19.9 13.5 18.2 13.5H14.5V10.5Z" fill="currentColor"/>
-      <circle cx="11" cy="10" r="1.1" fill="#FFF000"/>
-    </svg>`;
+  const DUCK_LOGO = `<img src="assets/img/logo.png" alt="DuckDB Korea UGC 로고">`;
 
   const NAV_ITEMS = [
     { href: 'news.html', label: '새소식' },
@@ -89,9 +84,8 @@
       headerEl.innerHTML = `
         <div class="container header-inner">
           <a class="brand" href="index.html">
-            <span class="brand-mark">${DUCK_SVG}</span>
-            <span>DuckDB Korea</span>
-            <span class="brand-sub">KR</span>
+            <span class="brand-mark">${DUCK_LOGO}</span>
+            <span>DuckDB Korea UGC</span>
           </a>
 
           <nav class="nav-links" aria-label="주 메뉴">
@@ -138,8 +132,8 @@
           <div class="footer-grid">
             <div>
               <a class="brand" href="index.html" style="margin-bottom: 12px;">
-                <span class="brand-mark">${DUCK_SVG}</span>
-                <span>DuckDB Korea</span>
+                <span class="brand-mark">${DUCK_LOGO}</span>
+                <span>DuckDB Korea UGC</span>
               </a>
               <p style="margin: 8px 0 14px; max-width: 340px;">
                 대한민국 DuckDB 사용자 그룹(User Group Community) 공식 허브입니다.
@@ -179,7 +173,7 @@
             </div>
           </div>
           <div class="footer-bottom">
-            <span>© 2026 DuckDB Korea User Group Community · MIT License · Hosted on GitHub Pages</span>
+            <span>© 2026 DuckDB Korea UGC · MIT License · Hosted on GitHub Pages</span>
             <span>DuckDB는 독립 비영리 재단 DuckDB Foundation의 오픈소스 프로젝트입니다.</span>
           </div>
         </div>
@@ -224,7 +218,7 @@
     backdrop.id = 'search-modal-backdrop';
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
-      <div class="search-modal" role="dialog" aria-modal="true" aria-label="DuckDB Korea 통합 검색">
+      <div class="search-modal" role="dialog" aria-modal="true" aria-label="DuckDB Korea UGC 통합 검색">
         <div class="search-modal-head">
           <span>🔍</span>
           <input type="text" id="global-search-input" placeholder="기능, 확장(httpfs, ducklake, spatial...), 응용사례, 교육 검색..." autocomplete="off">
