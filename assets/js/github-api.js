@@ -85,7 +85,7 @@
     try {
       const issues = await fetchCached(
         'gh_kr_issues',
-        '/repos/duckdbkorea/duckdbkorea.github.io/issues?state=open&per_page=6'
+        '/repos/duckdbkorea/duckdbkorea.github.com/issues?state=open&per_page=6'
       );
       const filtered = Array.isArray(issues) ? issues.filter(i => !i.pull_request) : [];
       if (!filtered.length) return;
@@ -120,7 +120,7 @@
     try {
       const list = await fetchCached(
         'gh_kr_contributors',
-        '/repos/duckdbkorea/duckdbkorea.github.io/contributors?per_page=18'
+        '/repos/duckdbkorea/duckdbkorea.github.com/contributors?per_page=18'
       );
       if (!Array.isArray(list) || !list.length) return;
 

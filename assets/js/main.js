@@ -5,7 +5,7 @@
 (function () {
   const DATA = window.DUCKDB_KR_DATA || {
     repoOwner: 'duckdbkorea',
-    repoName: 'duckdbkorea.github.io',
+    repoName: 'duckdbkorea.github.com',
     upstreamRepo: 'duckdb/duckdb'
   };
   const GH_ORIGIN = ['https:', '', 'github.com'].join('/');

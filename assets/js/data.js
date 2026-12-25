@@ -5,7 +5,7 @@
 
 window.DUCKDB_KR_DATA = {
   repoOwner: 'duckdbkorea',
-  repoName: 'duckdbkorea.github.io',
+  repoName: 'duckdbkorea.github.com',
   upstreamRepo: 'duckdb/duckdb',
   latestVersion: '2.0.1 LTS',
   codename: 'Cinnamon Teal',
