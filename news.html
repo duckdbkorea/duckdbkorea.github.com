@@ -93,6 +93,20 @@
         </div>
       </div>
     </section>
+
+    <!-- Giscus Discussion Section -->
+    <section class="section" id="discussions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">GitHub Discussions · Giscus</span>
+            <h2 class="section-title">새소식 의견 나누기</h2>
+            <p class="section-desc">DuckDB 2.0 릴리즈나 최신 기능에 대한 의견과 실무 적용 후기를 자유롭게 공유해 주세요.</p>
+          </div>
+        </div>
+        <div id="giscus-thread"></div>
+      </div>
+    </section>
   </main>
 
   <footer id="site-footer"></footer>
@@ -100,6 +114,8 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/github-api.js"></script>
+  <script src="assets/js/giscus-config.js"></script>
+  <script src="assets/js/giscus.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const news = window.DUCKDB_KR_DATA.news;

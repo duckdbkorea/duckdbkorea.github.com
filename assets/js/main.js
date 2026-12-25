@@ -50,6 +50,7 @@
     localStorage.setItem('duckdb-kr-theme', next);
     const btn = document.getElementById('theme-toggle');
     if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+    window.dispatchEvent(new CustomEvent('duckdb-theme-change', { detail: { theme: next } }));
   }
 
   function hydrateRepoLinks() {
