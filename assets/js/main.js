@@ -91,7 +91,7 @@
 
           <nav class="nav-links" aria-label="주 메뉴">
             ${NAV_ITEMS.map(item => `
-              <a href="${item.href}" class="${active === item.href ? 'active' : ''}">${item.label}</a>
+              <a href="${item.href}" class="${active === item.href || (active === 'extension-detail.html' && item.href === 'extensions.html') ? 'active' : ''}">${item.label}</a>
             `).join('')}
           </nav>
 
@@ -112,7 +112,7 @@
         </div>
         <div class="mobile-nav" id="mobile-nav">
           ${NAV_ITEMS.map(item => `
-            <a href="${item.href}" class="${active === item.href ? 'active' : ''}">${item.label}</a>
+            <a href="${item.href}" class="${active === item.href || (active === 'extension-detail.html' && item.href === 'extensions.html') ? 'active' : ''}">${item.label}</a>
           `).join('')}
           <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
         </div>
@@ -196,7 +196,7 @@
       type: '확장',
       title: `${e.name} (${e.categoryLabel})`,
       desc: e.summary,
-      href: 'extensions.html?q=' + encodeURIComponent(e.name)
+      href: 'extension-detail.html?ext=' + encodeURIComponent(e.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
     }));
     (DATA.useCases || []).forEach(u => items.push({
       type: '응용사례',

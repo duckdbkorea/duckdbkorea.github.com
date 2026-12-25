@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>확장 상세 가이드 — DuckDB Korea UGC</title>
+  <meta name="description" content="DuckDB 확장(Extension)의 아키텍처, 주요 함수·옵션, 실전 SQL 레시피, 운영 팁을 상세히 소개합니다.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero / Breadcrumb -->
+    <section class="page-hero">
+      <div class="container">
+        <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a href="index.html">홈</a>
+          <span>/</span>
+          <a href="extensions.html">확장 가이드</a>
+          <span>/</span>
+          <strong id="ext-breadcrumb" style="color: var(--text);">상세</strong>
+        </div>
+
+        <div id="ext-hero-meta" class="card-meta" style="margin-bottom: 12px;"></div>
+        <h1 id="ext-title">확장 상세 가이드</h1>
+        <p id="ext-summary"></p>
+
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" href="#install-section">설치 및 로드</a>
+          <a class="btn btn-secondary btn-sm" href="#reference-section">주요 함수·옵션</a>
+          <a class="btn btn-secondary btn-sm" href="#recipes-section">실전 SQL 레시피</a>
+          <a class="btn btn-secondary btn-sm" href="extensions.html">← 전체 확장 목록</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview & Key Features -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items: start;">
+          <div class="card">
+            <span class="section-kicker">Overview</span>
+            <h3>개요 및 동작 원리</h3>
+            <p id="ext-overview" style="line-height: 1.75;"></p>
+            <h4 style="margin: 14px 0 6px; font-size: 15px;">핵심 특징</h4>
+            <ul id="ext-features" class="syllabus-list"></ul>
+          </div>
+
+          <div class="card" id="install-section">
+            <span class="section-kicker">Quick Install</span>
+            <h3>설치 및 로드 방법</h3>
+            <p>DuckDB CLI 또는 Python/Node.js/Java 클라이언트에서 아래 SQL을 실행해 즉시 사용할 수 있습니다.</p>
+            <div id="ext-install-code"></div>
+            <div class="callout" style="margin-top: 8px;">
+              <h4>💡 실무 운영 팁</h4>
+              <p id="ext-tips"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reference Table -->
+    <section class="section section-subtle" id="reference-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Reference</span>
+            <h2 class="section-title">주요 함수 · 구문 · 설정 옵션</h2>
+            <p class="section-desc">실무에서 가장 자주 사용하는 핵심 문법과 옵션을 정리했습니다.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 42%;">함수 / 구문 / 설정</th>
+                <th>설명</th>
+              </tr>
+            </thead>
+            <tbody id="ext-reference-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-world Recipes -->
+    <section class="section" id="recipes-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Hands-on Recipes</span>
+            <h2 class="section-title">실전 SQL · Python 사용 레시피</h2>
+            <p class="section-desc">복사 버튼을 눌러 로컬 DuckDB CLI나 GitHub Codespaces에서 바로 실행해 보세요.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" data-codespace-link target="_blank" rel="noopener">☁️ Codespaces에서 실습 ↗</a>
+        </div>
+        <div id="ext-recipes-list" style="display: flex; flex-direction: column; gap: 22px;"></div>
+      </div>
+    </section>
+
+    <!-- Related Extensions & Prev/Next -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Related Extensions</span>
+            <h2 class="section-title">함께 쓰면 좋은 관련 확장</h2>
+            <p class="section-desc">선택한 확장을 클릭하면 해당 확장의 상세 가이드 페이지로 이동합니다.</p>
+          </div>
+          <a class="btn btn-dark btn-sm" href="extensions.html">전체 확장 디렉터리 →</a>
+        </div>
+        <div class="grid-3" id="ext-related-grid"></div>
+      </div>
+    </section>
+
+    <!-- Giscus Q&A -->
+    <section class="section" id="discussions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">GitHub Discussions · Giscus</span>
+            <h2 class="section-title">이 확장에 대한 질문 · 팁 공유</h2>
+            <p class="section-desc">사용 중 겪은 오류, 성능 튜닝 노하우, 추가 예제 제안을 자유롭게 남겨주세요.</p>
+          </div>
+        </div>
+        <div id="giscus-thread" class="giscus">
+          <script src="https://giscus.app/client.js"
+                  data-repo="duckdbkorea/duckdbkorea.github.com"
+                  data-repo-id="R_kgDOWgR6WA"
+                  data-category="General"
+                  data-category-id="DIC_kwDOWgR6WM4DOUSx"
+                  data-mapping="url"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="ko"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/extension-details.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script src="assets/js/giscus.js?v=2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const exts = window.DUCKDB_KR_DATA.extensions;
+      const detailsMap = window.DUCKDB_EXT_DETAILS || {};
+
+      function toSlug(name) {
+        return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get('ext') || 'httpfs').toLowerCase();
+
+      const ext = exts.find(e => toSlug(e.name) === requested || e.name.toLowerCase() === requested) || exts[0];
+      const slug = toSlug(ext.name);
+      const detail = detailsMap[slug];
+
+      document.title = `${ext.name} 확장 상세 가이드 — DuckDB Korea UGC`;
+      document.getElementById('ext-breadcrumb').textContent = `${ext.name} 확장`;
+      document.getElementById('ext-hero-meta').innerHTML = `
+        <span class="tag tag-yellow">${ext.name}</span>
+        <span class="tag">${ext.tier}</span>
+        <span class="tag tag-blue">${ext.categoryLabel}</span>
+      `;
+      document.getElementById('ext-title').textContent = `${ext.name} 확장 상세 가이드`;
+      document.getElementById('ext-summary').textContent = ext.summary;
+      document.getElementById('ext-install-code').innerHTML = window.renderCodeBlock('설치 및 로드', ext.install);
+
+      if (detail) {
+        document.getElementById('ext-overview').textContent = detail.overview;
+        document.getElementById('ext-features').innerHTML = detail.keyFeatures.map(f => `<li>${f}</li>`).join('');
+        document.getElementById('ext-tips').textContent = detail.tips;
+        document.getElementById('ext-reference-body').innerHTML = detail.reference.map(r => `
+          <tr>
+            <td><code>${r.item}</code></td>
+            <td>${r.desc}</td>
+          </tr>
+        `).join('');
+        document.getElementById('ext-recipes-list').innerHTML = detail.recipes.map(rc => `
+          <article class="card">
+            <h3>${rc.title}</h3>
+            ${window.renderCodeBlock(rc.title, rc.code)}
+          </article>
+        `).join('');
+
+        const relatedItems = (detail.related || [])
+          .map(rSlug => exts.find(e => toSlug(e.name) === rSlug))
+          .filter(Boolean);
+
+        document.getElementById('ext-related-grid').innerHTML = relatedItems.map(r => `
+          <a class="card card-interactive" href="extension-detail.html?ext=${encodeURIComponent(toSlug(r.name))}">
+            <div class="card-meta">
+              <span class="tag tag-yellow">${r.name}</span>
+              <span class="tag tag-blue">${r.categoryLabel}</span>
+            </div>
+            <h3>${r.name} 확장</h3>
+            <p>${r.summary}</p>
+            <div class="card-footer">
+              <span>${r.tier}</span>
+              <span>상세 보기 →</span>
+            </div>
+          </a>
+        `).join('');
+      } else {
+        document.getElementById('ext-overview').textContent = ext.summary;
+        document.getElementById('ext-recipes-list').innerHTML = `
+          <article class="card">
+            <h3>기본 사용 예제</h3>
+            ${window.renderCodeBlock('실전 SQL 사용 예제', ext.example)}
+          </article>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

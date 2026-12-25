@@ -168,19 +168,30 @@ INSTALL AND LOAD spatial FROM duckdb.org;
           return;
         }
 
-        gridEl.innerHTML = items.map(e => `
-          <article class="card" id="ext-${e.name.replace(/[^a-z0-9]/gi, '-')}">
+        function toSlug(name) {
+          return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        }
+
+        gridEl.innerHTML = items.map(e => {
+          const slug = toSlug(e.name);
+          const href = 'extension-detail.html?ext=' + encodeURIComponent(slug);
+          return `
+          <article class="card card-interactive" id="ext-${slug}" data-href="${href}" style="cursor: pointer;">
             <div class="card-meta">
               <span class="tag tag-yellow">${e.name}</span>
               <span class="tag">${e.tier}</span>
               <span class="tag tag-blue">${e.categoryLabel}</span>
             </div>
-            <h3>${e.name} 확장</h3>
+            <h3><a href="${href}">${e.name} 확장</a></h3>
             <p>${e.summary}</p>
             ${window.renderCodeBlock('설치 및 로드', e.install)}
-            ${window.renderCodeBlock('실전 SQL 사용 예제', e.example)}
+            <div class="card-footer">
+              <span style="color: var(--text-muted); font-size: 12.5px;">주요 함수 · 실전 레시피 · 운영 팁</span>
+              <a href="${href}" style="color: var(--text);">상세 설명 보기 →</a>
+            </div>
           </article>
-        `).join('');
+        `;
+        }).join('');
       }
 
       filterEl.addEventListener('click', e => {
@@ -189,6 +200,11 @@ INSTALL AND LOAD spatial FROM duckdb.org;
         currentCat = btn.dataset.cat;
         filterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
         render();
+      });
+      gridEl.addEventListener('click', e => {
+        if (e.target.closest('button, a')) return;
+        const card = e.target.closest('article[data-href]');
+        if (card) window.location.href = card.dataset.href;
       });
       searchEl.addEventListener('input', render);
       render();
