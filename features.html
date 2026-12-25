@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>핵심 기능 상세 가이드 — DuckDB Korea</title>
+  <meta name="description" content="DuckDB 2.0 핵심 기능 완벽 정리: Friendly SQL, Duck Stack(Quack, DuckLake, Iceberg), 멀티 포맷 제로카피, Python/Node/Java/Go/Rust API, 성능 튜닝.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Core Features</span>
+        <h1>DuckDB 핵심 기능 상세 가이드</h1>
+        <p>
+          DuckDB는 단일 파일 인프로세스 분석 데이터베이스의 단순함과 대규모 OLAP 엔진의 성능을 결합했습니다.
+          Friendly SQL부터 DuckDB 2.0의 PEG 파서, Quack 프로토콜, DuckLake v1.0까지 실무 코드와 함께 살펴보세요.
+        </p>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" href="#friendly-sql">Friendly SQL</a>
+          <a class="btn btn-secondary btn-sm" href="#duck-stack">Duck Stack</a>
+          <a class="btn btn-secondary btn-sm" href="#formats">파일 포맷 &amp; 제로카피</a>
+          <a class="btn btn-secondary btn-sm" href="#clients">언어별 API</a>
+          <a class="btn btn-secondary btn-sm" href="#performance">성능 &amp; 운영</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Friendly SQL -->
+    <section class="section" id="friendly-sql">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 · Friendly SQL</span>
+            <h2 class="section-title">덜 쓰고 더 빠르게 표현하는 Friendly SQL</h2>
+            <p class="section-desc">
+              표준 PostgreSQL 문법을 완전히 지원하면서, 데이터 분석가가 반복적으로 겪는 SQL의 번거로움을 혁신적으로 줄였습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag tag-yellow">구문 간소화</span>
+            <h3>FROM-First · GROUP BY ALL · EXCLUDE / REPLACE</h3>
+            <p>
+              <code>SELECT</code>보다 테이블을 먼저 지정하거나, 집계 컬럼을 일일이 나열하지 않고 <code>GROUP BY ALL</code>로 묶을 수 있습니다.
+              또한 수십 개 컬럼 중 특정 컬럼만 제외(<code>EXCLUDE</code>)하거나 변환(<code>REPLACE</code>)할 수 있습니다.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>friendly_sql.sql</span>
+                <button type="button" class="copy-btn" data-copy-target>복사</button>
+              </div>
+              <pre><code>-- 1) FROM 먼저 쓰기 (SELECT * 생략 가능)
+FROM 'sales_2026.parquet'
+WHERE region = 'Seoul'
+LIMIT 20;
+
+-- 2) GROUP BY ALL &amp; ORDER BY ALL
+SELECT region, category, YEAR(order_date) AS yr, SUM(amount) AS total
+FROM 'sales_2026.parquet'
+GROUP BY ALL
+ORDER BY ALL;
+
+-- 3) EXCLUDE / REPLACE로 스키마 변환
+SELECT * EXCLUDE (internal_secret, raw_blob)
+         REPLACE (ROUND(price * 1.1, 0) AS price)
+FROM products;</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-blue">고급 분석 SQL</span>
+            <h3>ASOF JOIN · PIVOT · UNION ALL BY NAME · 람다 함수</h3>
+            <p>
+              시계열 금융·IoT 데이터를 위한 <code>ASOF JOIN</code>, 컬럼 순서가 달라도 이름으로 병합하는 <code>UNION ALL BY NAME</code>,
+              리스트/구조체(STRUCT/LIST/MAP)에 대한 고차 람다 함수를 네이티브로 제공합니다.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>advanced_analytics.sql</span>
+                <button type="button" class="copy-btn" data-copy-target>복사</button>
+              </div>
+              <pre><code>-- 시계열 근접 시점 조인 (ASOF JOIN)
+SELECT t.symbol, t.trade_time, t.price, q.bid_price
+FROM trades t
+ASOF JOIN quotes q
+  ON t.symbol = q.symbol AND t.trade_time &gt;= q.quote_time;
+
+-- 컬럼 순서/구성이 다른 테이블 안전하게 합치기
+SELECT * FROM 'q1_2026.csv'
+UNION ALL BY NAME
+SELECT * FROM 'q2_2026.csv';
+
+-- 리스트 람다 함수로 중첩 데이터 즉시 가공
+SELECT list_filter([10, 25, 40, 5], x -&gt; x &gt;= 20) AS filtered,
+       list_transform([1, 2, 3], x -&gt; x * 100) AS scaled;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DuckDB 2.0 & The Duck Stack -->
+    <section class="section section-subtle" id="duck-stack">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 · DuckDB 2.0 &amp; The Duck Stack</span>
+            <h2 class="section-title">인프로세스를 넘어 원격(Quack)과 레이크하우스(DuckLake)로</h2>
+            <p class="section-desc">
+              DuckDB 2.0 LTS에서는 PEG 파서, VARIANT 반정형 타입, Quack 프로토콜, 그리고 SQL 카탈로그 기반 DuckLake v1.0이 하나로 결합되었습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>구성 요소</th>
+                <th>역할 및 아키텍처</th>
+                <th>주요 활용 시나리오</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DuckDB Core (2.0 LTS)</strong></td>
+                <td>벡터화 실행 엔진 + 컬럼 스토리지 + MVCC ACID + PEG SQL 파서</td>
+                <td>로컬 분석, Python/BI 임베디드 엔진, CI 테스트, 서버리스 워커</td>
+              </tr>
+              <tr>
+                <td><strong>Quack Protocol</strong></td>
+                <td>HTTP 기반 DuckDB-to-DuckDB 클라이언트-서버 프로토콜 (<code>CONNECT</code> 문)</td>
+                <td>팀 공용 분석 서버 접속 + 로컬 파일과 원격 테이블 하이브리드 조인</td>
+              </tr>
+              <tr>
+                <td><strong>DuckLake v1.0</strong></td>
+                <td>표준 SQL DB(Postgres/SQLite 등)를 메타데이터 카탈로그로 쓰는 레이크하우스</td>
+                <td>멀티 클라이언트 동시 쓰기, 타임트래블, 스트리밍 데이터 인라이닝</td>
+              </tr>
+              <tr>
+                <td><strong>Apache Iceberg / Delta</strong></td>
+                <td>오픈 테이블 포맷 네이티브 읽기·쓰기 (REST Catalog, S3 Tables, Unity Catalog)</td>
+                <td>기존 Spark/Snowflake/Databricks 레이크하우스와 직접 상호운용</td>
+              </tr>
+              <tr>
+                <td><strong>dux UI &amp; CLI Agent Mode</strong></td>
+                <td>경량 로컬 웹 UI(<code>dux</code>) 및 AI 코딩 에이전트 친화적 CLI 모드</td>
+                <td>대화형 데이터 탐색, 프로파일링, LLM/에이전트 기반 SQL 자동 분석</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag tag-purple">DuckDB 2.0 신규</span>
+            <h3>VARIANT 반정형 타입 &amp; 스키마 진화</h3>
+            <p>
+              JSON 문자열을 매번 파싱하는 대신, 컬럼형으로 압축·저장되면서도 동적 스키마를 유연하게 수용하는 <code>VARIANT</code> 타입을 활용할 수 있습니다.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>variant_type.sql</span>
+                <button type="button" class="copy-btn" data-copy-target>복사</button>
+              </div>
+              <pre><code>CREATE TABLE api_events (
+    event_id BIGINT,
+    received_at TIMESTAMP,
+    body VARIANT
+);
+
+-- JSON 데이터를 타입이 보존된 컬럼형 VARIANT로 저장 및 고속 조회
+INSERT INTO api_events
+SELECT id, ts, payload::VARIANT FROM read_json_auto('events.jsonl');</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-green">ACID &amp; 암호화</span>
+            <h3>단일 파일 영구 저장소 &amp; 저장 데이터 암호화</h3>
+            <p>
+              DuckDB는 <code>.duckdb</code> 단일 파일에 데이터를 압축 저장하며, 멀티버전 동시성 제어(MVCC)와 Data-at-Rest 암호화(AES-256)를 지원합니다.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>encrypted_db.sql</span>
+                <button type="button" class="copy-btn" data-copy-target>복사</button>
+              </div>
+              <pre><code>-- 암호화된 DuckDB 데이터베이스 생성 및 연결
+ATTACH 'secure_finance.duckdb' AS sec (
+    ENCRYPTION_KEY 'my-strong-secret-key'
+);
+
+USE sec;
+CREATE TABLE ledger AS SELECT * FROM '2026_ledger.parquet';
+CHECKPOINT;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. File Formats & Zero-Copy -->
+    <section class="section" id="formats">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 · Multi-Format &amp; Zero-Copy</span>
+            <h2 class="section-title">데이터 복사(ETL) 없이 파일과 데이터프레임을 직접 질의</h2>
+            <p class="section-desc">
+              Projection Pushdown과 Filter Pushdown을 통해 대용량 Parquet/CSV/Arrow에서 필요한 컬럼과 Row Group만 선별적으로 읽습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>multi_format_pipeline.sql</span>
+            <button type="button" class="copy-btn" data-copy-target>복사</button>
+          </div>
+          <pre><code>-- Hive 파티셔닝된 Parquet + 로컬 JSON + Excel을 단 하나의 쿼리로 조인
+SELECT
+    p.year,
+    p.month,
+    m.dept_name,
+    COUNT(*) AS events,
+    SUM(p.revenue_krw) AS total_revenue
+FROM read_parquet('data/sales/year=*/month=*/*.parquet', hive_partitioning = true) p
+JOIN read_xlsx('org_mapping.xlsx', sheet = 'Departments') m
+  ON p.dept_code = m.dept_code
+WHERE p.year = 2026
+GROUP BY ALL
+ORDER BY p.month ASC;
+
+-- 결과를 파티션된 Parquet으로 즉시 내보내기
+COPY (SELECT * FROM sales_summary)
+TO 'output_partitioned' (FORMAT PARQUET, PARTITION_BY (year, month), OVERWRITE_OR_IGNORE);</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Language APIs -->
+    <section class="section section-subtle" id="clients">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 · Native Client APIs</span>
+            <h2 class="section-title">선호하는 언어에서 네이티브 속도로 사용</h2>
+            <p class="section-desc">Python, Node.js, Java, Go, Rust, R 등 주요 언어별 실전 연동 예제를 확인하세요.</p>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="lang-tabs" style="margin-bottom: 18px;">
+          <button type="button" class="filter-pill active" data-lang="python">Python (Pandas/Polars)</button>
+          <button type="button" class="filter-pill" data-lang="nodejs">Node.js (TypeScript)</button>
+          <button type="button" class="filter-pill" data-lang="java">Java (JDBC)</button>
+          <button type="button" class="filter-pill" data-lang="go">Go</button>
+          <button type="button" class="filter-pill" data-lang="rust">Rust</button>
+        </div>
+        <div id="lang-code-panel"></div>
+      </div>
+    </section>
+
+    <!-- 5. Performance & Out-of-Core -->
+    <section class="section" id="performance">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05 · Performance &amp; Operations</span>
+            <h2 class="section-title">RAM보다 큰 데이터도 처리하는 Out-of-Core 실행 엔진</h2>
+            <p class="section-desc">벡터화 병렬 실행, 자동 디스크 스필(Spill-to-Disk), 쿼리 프로파일링으로 노트북에서도 수십 GB 데이터를 안정적으로 분석합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>메모리 및 스레드 제어</h3>
+            <p><code>SET memory_limit = '8GB';</code>와 <code>SET temp_directory = '/tmp/duckdb_spill';</code> 설정만으로 RAM 한계를 넘는 대규모 집계·정렬을 자동 디스크 스필로 완주합니다.</p>
+          </div>
+          <div class="card">
+            <h3>비동기 I/O &amp; Bloom Filter</h3>
+            <p>Parquet Bloom Filter와 원격 비동기 I/O(Asynchronous I/O)를 활용해 S3의 수천 개 파일 중 조건에 맞는 블록만 고속으로 읽어 들입니다.</p>
+          </div>
+          <div class="card">
+            <h3>실행 계획 프로파일링</h3>
+            <p><code>EXPLAIN ANALYZE</code> 및 <code>PRAGMA enable_profiling = 'json';</code>으로 연산자별 소요 시간, 메모리 사용량, 카디널리티를 정밀하게 진단할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const SAMPLES = {
+        python: {
+          title: 'analytics.py — Pandas / Polars 제로카피 쿼리',
+          code: `import duckdb
+import polars as pl
+
+# Polars DataFrame을 복사 없이 SQL로 직접 쿼리
+df = pl.DataFrame({"city": ["Seoul", "Busan", "Seoul"], "sales": [120, 85, 190]})
+
+summary = duckdb.sql("""
+    SELECT city, COUNT(*) AS cnt, SUM(sales) AS total_sales
+    FROM df
+    GROUP BY ALL
+    ORDER BY total_sales DESC
+""").pl()
+
+print(summary)`
+        },
+        nodejs: {
+          title: 'index.ts — @duckdb/node-api (Node Neo)',
+          code: `import { DuckDBInstance } from '@duckdb/node-api';
+
+const instance = await DuckDBInstance.create(':memory:');
+const connection = await instance.connect();
+
+const reader = await connection.runAndReadAll(\`
+  SELECT region, COUNT(*) AS orders
+  FROM 'orders.parquet'
+  GROUP BY ALL
+\`);
+console.table(reader.getRowObjects());`
+        },
+        java: {
+          title: 'AnalyticsApp.java — DuckDB JDBC 2.0',
+          code: `import java.sql.*;
+
+try (Connection conn = DriverManager.getConnection("jdbc:duckdb:analytics.duckdb");
+     Statement stmt = conn.createStatement();
+     ResultSet rs = stmt.executeQuery("SELECT category, SUM(amount) FROM 'sales.parquet' GROUP BY ALL")) {
+    while (rs.next()) {
+        System.out.printf("%s: %.0f%n", rs.getString(1), rs.getDouble(2));
+    }
+}`
+        },
+        go: {
+          title: 'main.go — github.com/duckdb/duckdb-go/v2',
+          code: `package main
+
+import (
+    "database/sql"
+    "fmt"
+    _ "github.com/duckdb/duckdb-go/v2"
+)
+
+func main() {
+    db, _ := sql.Open("duckdb", "")
+    defer db.Close()
+    var count int
+    db.QueryRow("SELECT COUNT(*) FROM 'events.parquet'").Scan(&count)
+    fmt.Println("Total rows:", count)
+}`
+        },
+        rust: {
+          title: 'main.rs — duckdb-rs (bundled)',
+          code: `use duckdb::{Connection, Result};
+
+fn main() -> Result<()> {
+    let conn = Connection::open_in_memory()?;
+    let mut stmt = conn.prepare("SELECT region, SUM(amount) FROM 'sales.parquet' GROUP BY ALL")?;
+    let rows = stmt.query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, f64>(1)?)))?;
+    for r in rows {
+        println!("{:?}", r?);
+    }
+    Ok(())
+}`
+        }
+      };
+
+      const tabs = document.getElementById('lang-tabs');
+      const panel = document.getElementById('lang-code-panel');
+
+      function selectLang(lang) {
+        tabs.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        const s = SAMPLES[lang];
+        panel.innerHTML = window.renderCodeBlock(s.title, s.code);
+      }
+
+      tabs.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (btn) selectLang(btn.dataset.lang);
+      });
+      selectLang('python');
+    });
+  </script>
+</body>
+</html>

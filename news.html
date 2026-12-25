@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>새소식 &amp; 릴리즈 — DuckDB Korea</title>
+  <meta name="description" content="DuckDB 2.0 LTS 릴리즈 노트, DuckLake, Quack, 공식 Engineering Blog 한국어 요약 및 GitHub Releases 실시간 피드.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">News &amp; Releases</span>
+        <h1>DuckDB 새소식 &amp; 릴리즈</h1>
+        <p>
+          DuckDB 공식 Engineering Blog와 GitHub Releases의 주요 업데이트를 한국어로 요약합니다.
+          GitHub Actions 워크플로우로 최신 릴리즈 정보를 자동 동기화할 수 있습니다.
+        </p>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" data-repo-path="/issues/new?template=news-tip.yml" target="_blank" rel="noopener">📰 새소식·번역 제보하기 (GitHub Issue)</a>
+          <a class="btn btn-secondary btn-sm" href="https://duckdb.org/news/" target="_blank" rel="noopener">공식 Engineering Blog ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Banner: DuckDB 2.0 LTS -->
+    <section class="section">
+      <div class="container">
+        <div class="callout" style="margin-bottom: 36px;">
+          <h4>🚀 DuckDB 2.0 LTS "Cinnamon Teal" 핵심 요약 (v2.0.1 LTS 최신)</h4>
+          <p style="margin-bottom: 12px;">
+            DuckDB 2.0 LTS는 최소 2027년 10월까지 장기 지원되는 메이저 릴리즈입니다.
+            <strong>PEG 기반 차세대 SQL 파서</strong>, <strong>C API v2</strong>, 원격 연결을 위한 <strong>Quack 프로토콜 및 <code>CONNECT</code> 문</strong>,
+            <code>VARIANT</code> 타입 고도화, 그리고 v2.0.1의 <strong>커스텀 확장 저장소(<code>CREATE EXTENSION REPOSITORY</code>)</strong>가 핵심입니다.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark btn-sm" href="https://duckdb.org/2026/10/21/announcing-duckdb-200" target="_blank" rel="noopener">v2.0.0 LTS 원문 ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://duckdb.org/2026/11/20/announcing-duckdb-201" target="_blank" rel="noopener">v2.0.1 LTS 원문 ↗</a>
+            <a class="btn btn-secondary btn-sm" href="extensions.html#custom-repo">커스텀 확장 저장소 가이드 →</a>
+          </div>
+        </div>
+
+        <!-- Category Filter & Curated Korean News -->
+        <div class="filter-bar">
+          <div class="filter-pills" id="news-filters">
+            <button type="button" class="filter-pill active" data-cat="all">전체</button>
+            <button type="button" class="filter-pill" data-cat="release">릴리즈·기능</button>
+            <button type="button" class="filter-pill" data-cat="lakehouse">레이크하우스</button>
+            <button type="button" class="filter-pill" data-cat="engineering">엔지니어링</button>
+            <button type="button" class="filter-pill" data-cat="case-study">응용사례</button>
+            <button type="button" class="filter-pill" data-cat="community">생태계</button>
+          </div>
+          <input type="search" id="news-search" class="search-input" placeholder="제목·태그 검색 (예: 2.0, DuckLake, dbt)...">
+        </div>
+
+        <div class="grid-3" id="news-list"></div>
+      </div>
+    </section>
+
+    <!-- Live GitHub Releases via REST API -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">GitHub REST API Live</span>
+            <h2 class="section-title">duckdb/duckdb 실시간 GitHub 릴리즈</h2>
+            <p class="section-desc">브라우저에서 GitHub API를 직접 호출해 최신 릴리즈 태그와 배포일을 실시간 표시합니다.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+        </div>
+
+        <div class="grid-3" id="live-github-releases">
+          <article class="card">
+            <div class="card-meta"><span class="tag tag-yellow">v2.0.1</span><span>2026-11-20</span></div>
+            <h3>DuckDB 2.0.1 LTS</h3>
+            <p>커스텀 확장 저장소(CREATE EXTENSION REPOSITORY) 및 안정성·성능 패치가 포함된 LTS 업데이트입니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-meta"><span class="tag tag-yellow">v2.0.0</span><span>2026-10-21</span></div>
+            <h3>DuckDB 2.0.0 LTS "Cinnamon Teal"</h3>
+            <p>PEG 파서, C API v2, Quack 프로토콜 &amp; CONNECT 문 등 대규모 기능이 포함된 LTS 메이저 버전입니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-meta"><span class="tag">v1.5.6</span><span>2026-09-28</span></div>
+            <h3>DuckDB 1.5.6</h3>
+            <p>1.5 라인(2027년 3월까지 지원 연장)의 버그 수정 및 성능 최적화 패치 릴리즈입니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const news = window.DUCKDB_KR_DATA.news;
+      const listEl = document.getElementById('news-list');
+      const filterEl = document.getElementById('news-filters');
+      const searchEl = document.getElementById('news-search');
+      let currentCat = 'all';
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const items = news.filter(n => {
+          const catOk = currentCat === 'all' || n.category === currentCat;
+          const qOk = !q || (n.title + ' ' + n.summary + ' ' + n.tags.join(' ')).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center;">조건에 맞는 소식이 없습니다.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items.map(n => `
+          <article class="card card-interactive" id="${n.id}">
+            <div class="card-meta">
+              <span class="tag tag-yellow">${n.categoryLabel}</span>
+              <span>${n.date}</span>
+              <span>· 읽기 ${n.readTime}</span>
+            </div>
+            <h3>${n.title}</h3>
+            <p>${n.summary}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              ${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <div class="card-footer">
+              <span>DuckDB.org 요약</span>
+              <a href="${n.url}" target="_blank" rel="noopener">원문 보기 ↗</a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      filterEl.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        currentCat = btn.dataset.cat;
+        filterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+      searchEl.addEventListener('input', render);
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+name: "📝 응용사례 제보 (Case Study)"
+description: "팀 또는 개인 프로젝트의 DuckDB 활용 사례를 커뮤니티에 공유합니다."
+title: "[사례] "
+labels: ["case-study"]
+body:
+  - type: input
+    id: org
+    attributes:
+      label: "조직 / 프로젝트명"
+      placeholder: "예: OOO 데이터팀 또는 개인 프로젝트명"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "분야"
+      options:
+        - "데이터 플랫폼 전환"
+        - "AI & 에이전트"
+        - "개발·테스트 자동화"
+        - "BI & 개발도구"
+        - "브라우저·엣지 (Wasm)"
+        - "국내 공공·실무 데이터 분석"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "기존에 겪었던 문제 (Problem)"
+      placeholder: "기존 파이프라인의 비용, 속도, 운영 복잡도 등 해결하고 싶었던 과제를 적어주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "DuckDB 적용 방법 및 성과 (Solution & Impact)"
+      placeholder: "사용한 DuckDB 버전, 확장(httpfs, ducklake, spatial 등), 성능/비용 개선 수치를 공유해 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: "공유 가능한 SQL / Python 예제 코드 (선택)"
+      render: sql

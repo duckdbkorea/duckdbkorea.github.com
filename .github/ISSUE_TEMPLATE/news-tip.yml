@@ -1,0 +1,19 @@
+name: "📰 새소식 · 번역 기여 제보"
+description: "DuckDB 공식 블로그 번역, 신규 확장 소식, 국내 아티클을 제보합니다."
+title: "[새소식] "
+labels: ["news", "translation"]
+body:
+  - type: input
+    id: source_url
+    attributes:
+      label: "원문 링크"
+      placeholder: "https://duckdb.org/..."
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: "한국어 핵심 요약 (3~5줄)"
+      placeholder: "독자들이 빠르게 이해할 수 있는 핵심 내용을 정리해 주세요."
+    validations:
+      required: true

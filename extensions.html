@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>확장(Extensions) 상세 사용법 — DuckDB Korea</title>
+  <meta name="description" content="DuckDB Core 및 Community Extensions 전체 가이드: httpfs, ducklake, iceberg, delta, spatial, vss, fts, postgres, excel, ai 및 2.0.1 커스텀 확장 저장소.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Extensions Directory</span>
+        <h1>DuckDB 확장(Extensions) 상세 사용법</h1>
+        <p>
+          DuckDB의 모듈형 확장 메커니즘을 통해 클라우드 스토리지, 오픈 레이크하우스, 공간 분석, 벡터 검색,
+          이기종 DB 커넥터, AI LLM 호출까지 SQL 두 줄(<code>INSTALL</code> / <code>LOAD</code>)로 즉시 확장할 수 있습니다.
+        </p>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" href="#directory">확장 디렉터리 검색</a>
+          <a class="btn btn-secondary btn-sm" href="#custom-repo">2.0.1 커스텀 저장소 가이드</a>
+          <a class="btn btn-secondary btn-sm" href="https://duckdb.org/community_extensions/list_of_extensions" target="_blank" rel="noopener">공식 Community Extensions ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extension Basics -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom: 36px;">
+          <div class="card">
+            <span class="tag tag-yellow">Step 1</span>
+            <h3>확장 설치 및 로드</h3>
+            <p>Core 확장은 <code>INSTALL 이름; LOAD 이름;</code>으로 설치하며, 많은 Core 확장은 쿼리 시 자동 로드(Autoloading)됩니다.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-blue">Step 2</span>
+            <h3>Community 확장 사용</h3>
+            <p>커뮤니티가 제작한 확장은 <code>INSTALL 이름 FROM community;</code> 명령으로 공식 커뮤니티 저장소에서 안전하게 설치합니다.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green">Step 3</span>
+            <h3>설치 현황 조회</h3>
+            <p><code>SELECT extension_name, installed, loaded FROM duckdb_extensions();</code>로 현재 세션의 확장 상태를 확인합니다.</p>
+          </div>
+        </div>
+
+        <!-- Searchable & Filterable Extension Directory -->
+        <div id="directory">
+          <div class="filter-bar">
+            <div class="filter-pills" id="ext-filters">
+              <button type="button" class="filter-pill active" data-cat="all">전체 확장</button>
+              <button type="button" class="filter-pill" data-cat="storage">스토리지·클라우드</button>
+              <button type="button" class="filter-pill" data-cat="lakehouse">레이크하우스</button>
+              <button type="button" class="filter-pill" data-cat="geo-ai">공간·벡터·AI</button>
+              <button type="button" class="filter-pill" data-cat="database">DB 커넥터</button>
+              <button type="button" class="filter-pill" data-cat="formats">파일 포맷</button>
+              <button type="button" class="filter-pill" data-cat="tools">개발 도구</button>
+            </div>
+            <input type="search" id="ext-search" class="search-input" placeholder="확장 이름·기능 검색 (예: spatial, vss, s3, excel)...">
+          </div>
+
+          <div class="grid-2" id="ext-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DuckDB 2.0.1 Custom Extension Repository (GitHub Pages Synergy!) -->
+    <section class="section section-subtle" id="custom-repo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">DuckDB 2.0.1 LTS Feature</span>
+            <h2 class="section-title">GitHub Pages로 자체 확장 저장소(Extension Repository) 운영하기</h2>
+            <p class="section-desc">
+              DuckDB 2.0.1부터 추가된 <code>CREATE EXTENSION REPOSITORY</code>를 이용하면
+              조직이나 커뮤니티 도메인(예: <code>duckdbkorea.github.io</code>)의 <code>.well-known</code> 경로를 통해
+              서명된 확장을 안전하게 배포할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. SQL에서 커스텀 저장소 등록 및 설치</h3>
+            <p>
+              호스트 도메인의 <code>/.well-known/duckdb-extension-repo.json</code>을 HTTPS로 검증하고
+              서명 키의 SHA-256 지문을 고정(Pinning)하여 중앙 레지스트리 없이도 안전하게 확장을 배포합니다.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>custom_repo.sql</span>
+                <button type="button" class="copy-btn" data-copy-target>복사</button>
+              </div>
+              <pre><code>-- 1) 검증된 도메인을 확장 저장소로 등록 (SHA-256 키 지문 반환)
+CREATE EXTENSION REPOSITORY duckdb.org;
+
+-- 2) 등록한 저장소에서 확장 설치 및 로드
+INSTALL AND LOAD spatial FROM duckdb.org;
+
+-- 3) 사내 또는 커뮤니티 도메인 저장소 활용 예시
+-- CREATE EXTENSION REPOSITORY duckdbkorea.github.io;
+-- INSTALL AND LOAD kr_utils FROM duckdbkorea.github.io;</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. GitHub Pages / CDN 호스팅 구조</h3>
+            <p>
+              정적 파일 호스팅만으로 동작하므로 GitHub Pages와 GitHub Actions 릴리즈 파이프라인으로
+              사내 전용 데이터 커넥터나 한국어 NLP 확장을 손쉽게 배포할 수 있습니다.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>.well-known/duckdb-extension-repo.json</span>
+                <button type="button" class="copy-btn" data-copy-target>복사</button>
+              </div>
+              <pre><code>{
+  "repository_url": "&lt;YOUR_GITHUB_PAGES_OR_CDN_URL&gt;",
+  "public_keys": [
+    {
+      "id": "kr-release-key-2026",
+      "algorithm": "ed25519",
+      "public_key": "&lt;BASE64_PUBLIC_KEY&gt;"
+    }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const exts = window.DUCKDB_KR_DATA.extensions;
+      const gridEl = document.getElementById('ext-grid');
+      const filterEl = document.getElementById('ext-filters');
+      const searchEl = document.getElementById('ext-search');
+      let currentCat = 'all';
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) {
+        searchEl.value = params.get('q');
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const items = exts.filter(e => {
+          const catOk = currentCat === 'all' || e.category === currentCat;
+          const qOk = !q || (e.name + ' ' + e.summary + ' ' + e.categoryLabel + ' ' + e.example).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        if (!items.length) {
+          gridEl.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center;">일치하는 확장이 없습니다.</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = items.map(e => `
+          <article class="card" id="ext-${e.name.replace(/[^a-z0-9]/gi, '-')}">
+            <div class="card-meta">
+              <span class="tag tag-yellow">${e.name}</span>
+              <span class="tag">${e.tier}</span>
+              <span class="tag tag-blue">${e.categoryLabel}</span>
+            </div>
+            <h3>${e.name} 확장</h3>
+            <p>${e.summary}</p>
+            ${window.renderCodeBlock('설치 및 로드', e.install)}
+            ${window.renderCodeBlock('실전 SQL 사용 예제', e.example)}
+          </article>
+        `).join('');
+      }
+
+      filterEl.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        currentCat = btn.dataset.cat;
+        filterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+      searchEl.addEventListener('input', render);
+      render();
+    });
+  </script>
+</body>
+</html>

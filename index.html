@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuckDB Korea — 한국 DuckDB 사용자 그룹 커뮤니티</title>
+  <meta name="description" content="DuckDB Korea User Group 공식 홈페이지. DuckDB 2.0 최신 새소식, 핵심 기능, 확장(Extensions) 상세 사용법, 국내외 응용사례, 교육 및 GitHub 기반 커뮤니티.">
+  <meta property="og:title" content="DuckDB Korea User Group Community">
+  <meta property="og:description" content="빠르고 간편한 인프로세스 분석용 SQL 데이터베이스 DuckDB의 한국 사용자 커뮤니티입니다.">
+  <meta property="og:url" content="https://duckdbkorea.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero Section (DuckDB.org inspired) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            <span>DuckDB Korea User Group Community</span>
+          </div>
+          <h1>
+            어디서나 실행되는<br>
+            <span class="highlight-mark">초고속 분석용 SQL</span><br>
+            데이터베이스
+          </h1>
+          <p class="hero-desc">
+            노트북부터 수백 코어 서버, 웹 브라우저까지. DuckDB 2.0 LTS의 최신 소식,
+            Friendly SQL과 Duck Stack, 확장(Extensions) 실전 사용법, 국내외 응용사례와
+            핸즈온 교육을 한국 사용자 커뮤니티와 함께 탐구하세요.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="features.html">핵심 기능 살펴보기 →</a>
+            <a class="btn btn-secondary" href="education.html">무료 교육·실습 시작</a>
+            <a class="btn btn-secondary" data-repo-path="/discussions" target="_blank" rel="noopener">GitHub Q&amp;A 참여 ↗</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>v2.0.1 LTS</strong>
+              <span>최신 안정 버전 (Cinnamon Teal)</span>
+            </div>
+            <div class="stat-item">
+              <strong data-gh-upstream-stars>44.4k</strong>
+              <span>GitHub Stars (duckdb/duckdb)</span>
+            </div>
+            <div class="stat-item">
+              <strong>MIT License</strong>
+              <span>완전 오픈소스 · 독립 재단 운영</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Install Widget -->
+        <div class="install-card" aria-label="DuckDB 설치 명령어">
+          <div class="install-card-header">
+            <span class="install-card-title">⚡ 3초 만에 DuckDB 시작하기</span>
+            <span class="version-pill">v2.0.1 LTS</span>
+          </div>
+          <div class="install-tabs" id="install-tabs" role="tablist"></div>
+          <div class="install-body">
+            <div id="install-code-wrap"></div>
+            <div class="install-note">
+              <span id="install-note-text"></span>
+              <a href="education.html#codespaces" style="font-weight: 700; white-space: nowrap;">Codespaces 실습 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Pillars (DuckDB.org parity) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Why DuckDB</span>
+            <h2 class="section-title">데이터 랭글링을 위한 만능 분석 엔진</h2>
+            <p class="section-desc">복잡한 클러스터 구축 없이 SQL 한 줄로 로컬과 클라우드 데이터를 즉시 분석합니다.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="features.html">기능 상세 가이드 →</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>어디서나 실행 (Database Anywhere)</h3>
+            <p>엣지 디바이스와 웹 브라우저(Wasm)부터 수백 코어 서버까지 외부 의존성 없이 단일 라이브러리로 배포됩니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">✨</div>
+            <h3>친화적인 SQL (Friendly SQL)</h3>
+            <p>PostgreSQL 호환 문법에 <code>FROM</code> 선행 구문, <code>GROUP BY ALL</code>, <code>EXCLUDE</code>, 람다 함수를 더해 쿼리가 짧아집니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>강력한 확장성 (Extensible)</h3>
+            <p>Core 및 Community 확장을 런타임에 즉시 설치해 공간 분석, 벡터 검색, Iceberg, DuckLake, AI 호출까지 확장합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔌</div>
+            <h3>네이티브 클라이언트 API</h3>
+            <p>Python(Pandas/Polars 제로카피), R, Node.js, Java, Go, Rust, C/C++, CLI 등 주요 언어를 네이티브로 지원합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>모든 포맷 직접 읽기·쓰기</h3>
+            <p>CSV, Parquet, JSON, Excel, Arrow, Vortex, Lance, Iceberg, Delta Lake를 로컬이나 S3/R2/GCS에서 바로 쿼리합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💛</div>
+            <h3>자유로운 오픈소스 (MIT)</h3>
+            <p>독립 비영리 재단 DuckDB Foundation이 거버넌스를 맡고 있으며, 기업과 개인 모두 무료로 자유롭게 사용할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Duck Stack Interactive Showcase -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">The Duck Stack</span>
+            <h2 class="section-title">단순한 쿼리 엔진을 넘어, 완전한 분석 스택으로</h2>
+            <p class="section-desc">인프로세스 데이터베이스부터 원격 프로토콜(Quack), 오픈 레이크하우스(DuckLake · Iceberg)까지 하나로 연결됩니다.</p>
+          </div>
+        </div>
+
+        <div class="stack-tabs" id="stack-tabs" role="tablist"></div>
+        <div class="stack-panel" id="stack-panel"></div>
+      </div>
+    </section>
+
+    <!-- Works With Your Stack -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Ecosystem</span>
+            <h2 class="section-title">기존 데이터 스택과 매끄러운 통합</h2>
+            <p class="section-desc">운영 중인 데이터베이스와 클라우드 스토리지를 그대로 두고 DuckDB를 분석 가속기로 연결하세요.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="extensions.html">전체 확장 보기 →</a>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="eco-group">
+              <div class="eco-label">클라우드 스토리지 &amp; 프로토콜</div>
+              <div class="eco-pills">
+                <span class="eco-pill">Amazon S3</span>
+                <span class="eco-pill">Cloudflare R2</span>
+                <span class="eco-pill">Google Cloud Storage</span>
+                <span class="eco-pill">Azure Blob</span>
+                <span class="eco-pill">Hugging Face</span>
+                <span class="eco-pill">HTTP(S)</span>
+              </div>
+            </div>
+            <div class="eco-group" style="margin-bottom: 0;">
+              <div class="eco-label">연동 데이터베이스</div>
+              <div class="eco-pills">
+                <span class="eco-pill">PostgreSQL</span>
+                <span class="eco-pill">MySQL</span>
+                <span class="eco-pill">SQLite</span>
+                <span class="eco-pill">MotherDuck</span>
+                <span class="eco-pill">ODBC / ADBC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="eco-group">
+              <div class="eco-label">지원 파일 &amp; 테이블 포맷</div>
+              <div class="eco-pills">
+                <span class="eco-pill">Parquet</span>
+                <span class="eco-pill">DuckLake</span>
+                <span class="eco-pill">Apache Iceberg</span>
+                <span class="eco-pill">Delta Lake</span>
+                <span class="eco-pill">CSV / JSON</span>
+                <span class="eco-pill">Vortex</span>
+                <span class="eco-pill">Lance</span>
+                <span class="eco-pill">Excel (.xlsx)</span>
+                <span class="eco-pill">GeoParquet</span>
+                <span class="eco-pill">Apache Arrow</span>
+              </div>
+            </div>
+            <div class="eco-group" style="margin-bottom: 0;">
+              <div class="eco-label">클라이언트 &amp; 도구</div>
+              <div class="eco-pills">
+                <span class="eco-pill">CLI / dux UI</span>
+                <span class="eco-pill">Python / Polars</span>
+                <span class="eco-pill">dbt v2</span>
+                <span class="eco-pill">DataGrip / DBeaver</span>
+                <span class="eco-pill">AI Agent Mode</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News Preview -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Latest News</span>
+            <h2 class="section-title">DuckDB 최신 소식 &amp; 릴리즈</h2>
+            <p class="section-desc">공식 Engineering Blog와 GitHub Releases의 핵심 업데이트를 한국어로 빠르게 정리합니다.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="news.html">모든 새소식 보기 →</a>
+        </div>
+        <div class="grid-3" id="home-news-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Use Cases & Education Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Case Studies &amp; Learning</span>
+            <h2 class="section-title">실전 응용사례와 단계별 교육 트랙</h2>
+            <p class="section-desc">글로벌 프로덕션 아키텍처부터 국내 공공데이터 분석, GitHub Codespaces 실습까지 한눈에 확인하세요.</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <a class="btn btn-secondary btn-sm" href="use-cases.html">응용사례 →</a>
+            <a class="btn btn-primary btn-sm" href="education.html">교육 커리큘럼 →</a>
+          </div>
+        </div>
+        <div class="grid-3" id="home-usecases-grid"></div>
+      </div>
+    </section>
+
+    <!-- GitHub-Powered Community Hub -->
+    <section class="section">
+      <div class="container">
+        <div class="github-banner">
+          <div>
+            <span class="announcement-badge" style="margin-bottom: 12px; display: inline-block;">GITHUB NATIVE COMMUNITY</span>
+            <h2>GitHub의 모든 기능으로 운영되는 열린 한국 커뮤니티</h2>
+            <p>
+              DuckDB Korea는 별도 서버 없이 GitHub Pages, Actions 자동 뉴스 동기화,
+              Discussions 기반 Q&amp;A, Issue Form 사례 제보, 그리고 브라우저에서 바로 실행되는
+              GitHub Codespaces 실습 환경을 통합해 운영됩니다.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-primary" href="community.html">커뮤니티 참여 방법</a>
+              <a class="btn btn-secondary" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.3);" data-codespace-link target="_blank" rel="noopener">
+                ☁️ Codespaces로 바로 실습하기 ↗
+              </a>
+            </div>
+          </div>
+          <div class="gh-feature-list">
+            <div class="gh-feature-chip">
+              <strong>GitHub Pages + Actions</strong>
+              PR 머지 시 자동 배포 &amp; 주간 DuckDB 릴리즈 동기화
+            </div>
+            <div class="gh-feature-chip">
+              <strong>GitHub Discussions</strong>
+              Giscus 연동 실시간 댓글, Q&amp;A, 스터디 게시판
+            </div>
+            <div class="gh-feature-chip">
+              <strong>Issue Forms</strong>
+              응용사례 제보 · 발표 신청 · 뉴스 번역 제안 템플릿
+            </div>
+            <div class="gh-feature-chip">
+              <strong>GitHub Codespaces</strong>
+              DuckDB 2.0 + Python + 실습 SQL 원클릭 클라우드 환경
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.DUCKDB_KR_DATA;
+
+      // 1. Render Install Widget
+      const tabsEl = document.getElementById('install-tabs');
+      const codeWrap = document.getElementById('install-code-wrap');
+      const noteEl = document.getElementById('install-note-text');
+      const keys = Object.keys(D.installCommands);
+
+      function selectInstall(key) {
+        const item = D.installCommands[key];
+        tabsEl.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.key === key));
+        codeWrap.innerHTML = window.renderCodeBlock(item.label + ' 설치', item.cmd);
+        noteEl.textContent = item.note;
+      }
+
+      tabsEl.innerHTML = keys.map(k => `<button type="button" class="tab-btn" data-key="${k}">${D.installCommands[k].label}</button>`).join('');
+      tabsEl.addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (btn) selectInstall(btn.dataset.key);
+      });
+      selectInstall('cli');
+
+      // 2. Render Duck Stack Showcase
+      const stackTabs = document.getElementById('stack-tabs');
+      const stackPanel = document.getElementById('stack-panel');
+      const stackKeys = ['duckdb', 'quack', 'ducklake', 'iceberg'];
+      const stackLabels = { duckdb: 'DuckDB', quack: 'Quack 프로토콜', ducklake: 'DuckLake v1.0', iceberg: 'Apache Iceberg' };
+
+      function selectStack(k) {
+        const s = D.duckStack[k];
+        stackTabs.querySelectorAll('.stack-tab').forEach(b => b.classList.toggle('active', b.dataset.key === k));
+        stackPanel.innerHTML = `
+          <div>
+            <h3 style="margin: 0 0 10px; font-size: 22px;">${s.title}</h3>
+            <p style="margin: 0 0 16px; color: var(--text-secondary);">${s.desc}</p>
+            <div class="stack-diagram">
+              ${s.nodes.map((n, idx) => `
+                <span class="diagram-node ${idx === 1 ? 'accent' : ''}">${n}</span>
+                ${idx < s.nodes.length - 1 ? '<span class="diagram-arrow">→</span>' : ''}
+              `).join('')}
+            </div>
+            <a class="btn btn-secondary btn-sm" href="features.html#duck-stack">자세히 알아보기 →</a>
+          </div>
+          <div>
+            ${window.renderCodeBlock(s.codeTitle, s.code)}
+          </div>
+        `;
+      }
+
+      stackTabs.innerHTML = stackKeys.map(k => `<button type="button" class="stack-tab" data-key="${k}">${stackLabels[k]}</button>`).join('');
+      stackTabs.addEventListener('click', e => {
+        const btn = e.target.closest('.stack-tab');
+        if (btn) selectStack(btn.dataset.key);
+      });
+      selectStack('duckdb');
+
+      // 3. Render Top 3 News
+      const newsGrid = document.getElementById('home-news-grid');
+      newsGrid.innerHTML = D.news.slice(0, 3).map(n => `
+        <article class="card card-interactive">
+          <div class="card-meta">
+            <span class="tag tag-yellow">${n.categoryLabel}</span>
+            <span>${n.date}</span>
+            <span>· ${n.readTime}</span>
+          </div>
+          <h3>${n.title}</h3>
+          <p>${n.summary}</p>
+          <div class="card-footer">
+            <span>${n.tags.join(' · ')}</span>
+            <a href="news.html#${n.id}">자세히 →</a>
+          </div>
+        </article>
+      `).join('');
+
+      // 4. Render Top 3 Use Cases
+      const ucGrid = document.getElementById('home-usecases-grid');
+      ucGrid.innerHTML = D.useCases.slice(0, 3).map(u => `
+        <article class="card card-interactive">
+          <div class="card-meta">
+            <span class="tag tag-blue">${u.categoryLabel}</span>
+            <span>${u.org}</span>
+          </div>
+          <h3>${u.title}</h3>
+          <p>${u.solution}</p>
+          <div class="card-footer">
+            <span style="color: var(--accent-green); font-size: 12.5px;">${u.metric}</span>
+            <a href="use-cases.html#${u.id}">코드 보기 →</a>
+          </div>
+        </article>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

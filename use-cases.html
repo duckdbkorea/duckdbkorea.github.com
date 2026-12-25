@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>응용사례 (Case Studies) — DuckDB Korea</title>
+  <meta name="description" content="Atlan, Hex, JetBrains DataGrip, SproutMe, DuckDB-Wasm 브라우저 분석, 한국 공공데이터 분석 등 DuckDB 실전 프로덕션 응용사례.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Production Use Cases</span>
+        <h1>DuckDB 국내외 실전 응용사례</h1>
+        <p>
+          클라우드 데이터 플랫폼 전환부터 AI 에이전트 인프라, CI/CD 테스트 가속, 브라우저 내 서버리스 분석,
+          그리고 국내 대용량 공공데이터 처리까지 — DuckDB가 문제를 해결한 실제 아키텍처와 코드를 확인하세요.
+        </p>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" data-repo-path="/issues/new?template=case-study.yml" target="_blank" rel="noopener">📝 우리 팀 응용사례 제보하기 (GitHub Issue)</a>
+          <a class="btn btn-secondary btn-sm" href="education.html">실습 코드 따라하기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="uc-filters">
+            <button type="button" class="filter-pill active" data-cat="all">전체 사례</button>
+            <button type="button" class="filter-pill" data-cat="data-platform">데이터 플랫폼 전환</button>
+            <button type="button" class="filter-pill" data-cat="ai-agent">AI &amp; 에이전트</button>
+            <button type="button" class="filter-pill" data-cat="engineering">개발·테스트 자동화</button>
+            <button type="button" class="filter-pill" data-cat="bi-ide">BI &amp; 개발도구</button>
+            <button type="button" class="filter-pill" data-cat="wasm-edge">브라우저·엣지</button>
+            <button type="button" class="filter-pill" data-cat="korea-local">국내 실무 시나리오</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="uc-grid"></div>
+      </div>
+    </section>
+
+    <!-- Submit Your Case Study CTA -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="callout">
+          <h4>💡 국내 기업 및 개인 프로젝트의 DuckDB 도입 사례를 기다립니다!</h4>
+          <p style="margin-bottom: 14px;">
+            스타트업의 데이터 파이프라인 비용 절감, 로그 분석 자동화, 공공데이터 시각화, 사내 BI 가속 등
+            어떤 규모든 좋습니다. GitHub Issue 양식으로 제보해 주시면 커뮤니티 운영진이 검토 후 본 페이지에 소개해 드립니다.
+          </p>
+          <a class="btn btn-dark btn-sm" data-repo-path="/issues/new?template=case-study.yml" target="_blank" rel="noopener">GitHub Issue로 사례 등록하기 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cases = window.DUCKDB_KR_DATA.useCases;
+      const gridEl = document.getElementById('uc-grid');
+      const filterEl = document.getElementById('uc-filters');
+      let currentCat = 'all';
+
+      function render() {
+        const items = cases.filter(u => currentCat === 'all' || u.category === currentCat);
+        gridEl.innerHTML = items.map(u => `
+          <article class="card" id="${u.id}">
+            <div class="card-meta">
+              <span class="tag tag-yellow">${u.org}</span>
+              <span class="tag tag-blue">${u.categoryLabel}</span>
+              <span class="tag tag-green">${u.metric}</span>
+            </div>
+            <h3>${u.title}</h3>
+            <p><strong>과제:</strong> ${u.problem}</p>
+            <p><strong>해결:</strong> ${u.solution}</p>
+            ${window.renderCodeBlock('핵심 구현 패턴', u.code)}
+          </article>
+        `).join('');
+      }
+
+      filterEl.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        currentCat = btn.dataset.cat;
+        filterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>커뮤니티 &amp; GitHub 허브 — DuckDB Korea</title>
+  <meta name="description" content="GitHub Pages, Discussions, Issues, Actions, Codespaces를 최대한 활용한 DuckDB Korea User Group Community 참여 가이드.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">GitHub-Native Community</span>
+        <h1>DuckDB Korea 커뮤니티 허브</h1>
+        <p>
+          DuckDB Korea User Group은 GitHub의 모든 협업 기능을 활용해 투명하고 개방적으로 운영됩니다.
+          질문, 번역 기여, 응용사례 공유, 스터디 개설까지 누구나 Pull Request와 Issue, Discussion으로 참여할 수 있습니다.
+        </p>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" data-repo-path="/discussions" target="_blank" rel="noopener">💬 GitHub Discussions 참여 ↗</a>
+          <a class="btn btn-secondary btn-sm" data-repo-path="/issues/new/choose" target="_blank" rel="noopener">📌 Issue 템플릿 선택 ↗</a>
+          <a class="btn btn-secondary btn-sm" data-repo-path="" target="_blank" rel="noopener">⭐ 저장소 Star 누르기 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Features Architecture -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Powered by GitHub</span>
+            <h2 class="section-title">커뮤니티에서 활용하는 6가지 GitHub 핵심 기능</h2>
+            <p class="section-desc">별도의 백엔드 서버 유지 비용 없이 GitHub 생태계만으로 자동화된 커뮤니티 플랫폼을 운영합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>1. GitHub Pages</h3>
+            <p><code>https://duckdbkorea.github.io/</code> 도메인으로 HTTPS 정적 웹사이트를 무료·고속 호스팅합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>2. GitHub Actions</h3>
+            <p><code>main</code> 브랜치 푸시 시 자동 배포(<code>deploy.yml</code>) 및 주간 DuckDB 릴리즈 자동 동기화(<code>sync-duckdb-news.yml</code>)를 수행합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>3. GitHub Discussions + Giscus</h3>
+            <p>기술 Q&amp;A, 자유 토론, 공지사항을 관리하며 웹사이트 하단 댓글을 실시간으로 연동합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>4. GitHub Issue Forms</h3>
+            <p>응용사례 제보, 스터디·워크숍 제안, 새소식 번역 기여를 구조화된 YAML 폼으로 접수합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">☁️</div>
+            <h3>5. GitHub Codespaces</h3>
+            <p><code>.devcontainer</code> 설정으로 DuckDB 2.0 + Python + 실습 SQL이 설치된 클라우드 워크스페이스를 원클릭 제공합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>6. GitHub REST API</h3>
+            <p>클라이언트에서 <code>duckdb/duckdb</code> Star 수, 최신 릴리즈, 커뮤니티 열린 이슈, 기여자 목록을 실시간 표시합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Community Issues (Events / Studies / Case Studies) -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Open Community Board</span>
+            <h2 class="section-title">진행 중인 스터디 · 밋업 · 기여 안건 (GitHub Issues)</h2>
+            <p class="section-desc">저장소에 등록된 열린 이슈를 실시간으로 불러옵니다. 새로운 스터디나 발표를 바로 제안해 보세요.</p>
+          </div>
+          <a class="btn btn-dark btn-sm" data-repo-path="/issues/new/choose" target="_blank" rel="noopener">+ 새 안건 등록 ↗</a>
+        </div>
+
+        <div class="grid-3" id="live-community-issues">
+          <article class="card">
+            <div class="card-meta"><span class="tag tag-yellow">study</span><span>모집 템플릿</span></div>
+            <h3>DuckDB 2.0 &amp; DuckLake 핸즈온 스터디 제안</h3>
+            <p>매월 1회 온라인/오프라인으로 DuckDB 실전 쿼리와 아키텍처를 함께 공부할 멤버를 모집합니다.</p>
+            <div class="card-footer">
+              <span>Issue Form</span>
+              <a data-repo-path="/issues/new?template=study-proposal.yml" target="_blank" rel="noopener">제안하기 ↗</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-meta"><span class="tag tag-blue">case-study</span><span>상시 모집</span></div>
+            <h3>국내 기업·개인 DuckDB 도입 사례 공유</h3>
+            <p>비용 절감, ETL 단순화, 데이터 분석 가속 경험을 한국 커뮤니티에 공유해 주세요.</p>
+            <div class="card-footer">
+              <span>Issue Form</span>
+              <a data-repo-path="/issues/new?template=case-study.yml" target="_blank" rel="noopener">제보하기 ↗</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-meta"><span class="tag tag-green">translation</span><span>상시 모집</span></div>
+            <h3>DuckDB Engineering Blog 한국어 요약 기여</h3>
+            <p>공식 블로그의 심층 기술 아티클을 한국어로 번역·요약하여 PR로 기여할 수 있습니다.</p>
+            <div class="card-footer">
+              <span>Issue Form</span>
+              <a data-repo-path="/issues/new?template=news-tip.yml" target="_blank" rel="noopener">기여하기 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contributors & Giscus Discussion Widget -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <span class="section-kicker">Contributors</span>
+            <h3>함께 만들어가는 기여자들</h3>
+            <p>저장소에 PR을 머지하면 GitHub API를 통해 기여자 프로필이 자동으로 표시됩니다.</p>
+            <div class="contributors-grid" id="live-contributors" style="margin-top: 8px;">
+              <span class="tag">GitHub 저장소 푸시 후 기여자 목록이 자동 로드됩니다.</span>
+            </div>
+            <div class="card-footer">
+              <span>CONTRIBUTING.md</span>
+              <a data-repo-path="/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 가이드 보기 ↗</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="section-kicker">GitHub Discussions · Giscus</span>
+            <h3>실시간 커뮤니티 토론 &amp; Q&amp;A</h3>
+            <p>
+              저장소 설정에서 <strong>GitHub Discussions</strong>를 활성화하고 Giscus 앱을 연결하면,
+              아래 영역에 GitHub 계정 기반 실시간 댓글·토론 위젯이 바로 표시됩니다.
+            </p>
+            <div class="callout" style="margin-top: 6px;">
+              <h4>Giscus 활성화 방법 (1분 설정)</h4>
+              <p>
+                1) 저장소 Settings → Features → <strong>Discussions</strong> 체크<br>
+                2) README.md의 Giscus 안내에 따라 <code>data-repo-id</code>와 <code>data-category-id</code>를 본 페이지 하단에 붙여넣기
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>GitHub Discussions</span>
+              <a data-repo-path="/discussions" target="_blank" rel="noopener">토론 게시판 바로가기 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+</body>
+</html>

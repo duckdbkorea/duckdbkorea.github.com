@@ -1,0 +1,23 @@
+{
+  "name": "DuckDB Korea Hands-on Lab (v2.0 LTS)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "curl -fsSL https://install.duckdb.org | bash && pip install --no-cache-dir duckdb polars pyarrow jupyterlab",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.duckdb/cli/latest"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "RandomFractalsInc.duckdb-sql-tools"
+      ]
+    }
+  },
+  "forwardPorts": [4213, 8000, 8888],
+  "portsAttributes": {
+    "4213": { "label": "DuckDB Local UI" },
+    "8000": { "label": "Local Site Preview" },
+    "8888": { "label": "JupyterLab" }
+  }
+}
