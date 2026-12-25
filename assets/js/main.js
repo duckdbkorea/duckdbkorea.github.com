@@ -91,7 +91,7 @@
 
           <nav class="nav-links" aria-label="주 메뉴">
             ${NAV_ITEMS.map(item => `
-              <a href="${item.href}" class="${active === item.href || (active === 'extension-detail.html' && item.href === 'extensions.html') ? 'active' : ''}">${item.label}</a>
+              <a href="${item.href}" class="${active === item.href || (active === 'extension-detail.html' && item.href === 'extensions.html') || (active === 'videos.html' && item.href === 'education.html') ? 'active' : ''}">${item.label}</a>
             `).join('')}
           </nav>
 
@@ -112,7 +112,7 @@
         </div>
         <div class="mobile-nav" id="mobile-nav">
           ${NAV_ITEMS.map(item => `
-            <a href="${item.href}" class="${active === item.href || (active === 'extension-detail.html' && item.href === 'extensions.html') ? 'active' : ''}">${item.label}</a>
+            <a href="${item.href}" class="${active === item.href || (active === 'extension-detail.html' && item.href === 'extensions.html') || (active === 'videos.html' && item.href === 'education.html') ? 'active' : ''}">${item.label}</a>
           `).join('')}
           <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
         </div>
@@ -152,6 +152,7 @@
                 <li><a href="extensions.html">확장(Extensions) 가이드</a></li>
                 <li><a href="use-cases.html">국내외 응용사례</a></li>
                 <li><a href="education.html">교육 &amp; 핸즈온 워크숍</a></li>
+                <li><a href="videos.html">유튜브 영상 라이브러리</a></li>
               </ul>
             </div>
             <div class="footer-col">

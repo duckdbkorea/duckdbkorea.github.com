@@ -1,0 +1,176 @@
+/* ==========================================================================
+   DuckDB Korea UGC — Verified YouTube Video Catalog (Latest 2026 & Most Viewed)
+   Metadata verified via YouTube Data API (2026-12-25)
+   ========================================================================== */
+
+window.DUCKDB_VIDEOS = [
+  {
+    id: 'uHm6FEb2Re4',
+    title: 'DuckDB in 100 Seconds',
+    koSummary: 'Fireship이 2분 만에 정리하는 DuckDB 핵심 개념, OLAP 컬럼 스토리지 원리, 주요 CLI 명령어와 시계열 집계 데모.',
+    channel: 'Fireship',
+    views: 554197,
+    viewsLabel: '55.4만회',
+    date: '2025-08-14',
+    duration: '02:23',
+    lang: 'en',
+    categories: ['popular', 'beginner'],
+    tags: ['인기 TOP', '입문', 'OLAP']
+  },
+  {
+    id: 'ZX5FdqzGT1E',
+    title: 'DuckDB Tutorial For Beginners In 12 min',
+    koSummary: 'MotherDuck 공식 입문 튜토리얼. 설치부터 CLI 워크플로우, httpfs 확장, S3 Parquet 데이터 첫 분석 프로젝트까지 12분 완성.',
+    channel: 'MotherDuck',
+    views: 120377,
+    viewsLabel: '12.0만회',
+    date: '2023-04-04',
+    duration: '11:26',
+    lang: 'en',
+    categories: ['popular', 'beginner'],
+    tags: ['인기 TOP', 'CLI', 'S3']
+  },
+  {
+    id: 'NLdS5fHANHs',
+    title: 'DuckDB 2.0 Now Comes With a Server',
+    koSummary: 'DuckDB 2.0에 새롭게 도입된 클라이언트-서버 프로토콜 Quack과 원격 HTTP 인스턴스 연동 핵심을 90초 만에 요약합니다.',
+    channel: 'Better Stack',
+    views: 79279,
+    viewsLabel: '7.9만회',
+    date: '2026-11-06',
+    duration: '01:31',
+    lang: 'en',
+    categories: ['latest', 'popular'],
+    tags: ['2026 최신', 'DuckDB 2.0', 'Quack']
+  },
+  {
+    id: 'dKbV8MEzVPA',
+    title: 'DuckDB is becoming unstoppable...',
+    koSummary: 'DuckDB 1.4 LTS와 1.5 이후의 급성장 배경, VARIANT 타입, 내장 GEOMETRY, 암호화, 그리고 SQLite·Pandas·클라우드 DW와의 비교.',
+    channel: 'Better Stack',
+    views: 66160,
+    viewsLabel: '6.6만회',
+    date: '2026-07-13',
+    duration: '06:04',
+    lang: 'en',
+    categories: ['latest', 'popular'],
+    tags: ['2026 최신', 'VARIANT', '비교']
+  },
+  {
+    id: 'AjsB6lM2-zw',
+    title: 'DuckDB Tutorial - DuckDB course for beginners',
+    koSummary: 'Python과 Pandas DataFrame 연동, CSV/Parquet 입출력, Friendly SQL(EXCLUDE, GROUP BY ALL), S3 및 확장까지 다루는 입문 풀코스.',
+    channel: 'Data with Marc',
+    views: 62572,
+    viewsLabel: '6.3만회',
+    date: '2022-12-20',
+    duration: '25:53',
+    lang: 'en',
+    categories: ['popular', 'beginner'],
+    tags: ['인기 TOP', 'Python', '풀코스']
+  },
+  {
+    id: '9s4n_j-Uv1k',
+    title: 'Why DuckDB 2.0 is faster',
+    koSummary: 'DuckDB 2.0이 1.5 대비 왜 더 빨라졌는지 실측 벤치마크로 분석합니다: S3 비동기 I/O(2~3배), 재귀 CTE 엔진, VARIANT 슈레딩.',
+    channel: 'MotherDuck',
+    views: 25606,
+    viewsLabel: '2.6만회',
+    date: '2026-09-11',
+    duration: '07:51',
+    lang: 'en',
+    categories: ['latest', 'popular'],
+    tags: ['2026 최신', '벤치마크', 'Async I/O']
+  },
+  {
+    id: 'Muzi-1c7v8E',
+    title: 'DuckDB 2.0 goes client-server and adds an Agent Mode for coding agents',
+    koSummary: 'DuckLabs의 Gábor Szárnyas가 직접 설명하는 DuckDB 2.0 Quack 프로토콜, PEG 파서, AI 코딩 에이전트용 Agent Mode 및 AWS 생태계 전략.',
+    channel: 'The New Stack',
+    views: 6923,
+    viewsLabel: '6,923회',
+    date: '2026-11-15',
+    duration: '34:36',
+    lang: 'en',
+    categories: ['latest', 'lakehouse'],
+    tags: ['2026 최신', 'Agent Mode', '인터뷰']
+  },
+  {
+    id: 'udq3cBHj9k8',
+    title: 'DuckLake 1.1 solves the absurd complexity of data lakes at AI scale',
+    koSummary: 'DuckLake 리드 개발자 Pedro Holanda가 소개하는 SQL 카탈로그 기반 레이크하우스 아키텍처, 데이터 인라이닝, 작은 파일 문제 해결법.',
+    channel: 'The New Stack',
+    views: 6437,
+    viewsLabel: '6,437회',
+    date: '2026-11-13',
+    duration: '31:46',
+    lang: 'en',
+    categories: ['latest', 'lakehouse'],
+    tags: ['2026 최신', 'DuckLake', 'Lakehouse']
+  },
+  {
+    id: '7Su0aVzbb-U',
+    title: 'DuckLake v1.0: Developer Discussion',
+    koSummary: 'DuckDB 공식 채널: Mark Raasveldt & Pedro Holanda가 직접 들려주는 DuckLake v1.0 설계 철학, Iceberg 호환성 및 프로덕션 활용 사례.',
+    channel: 'DuckDB (공식)',
+    views: 4730,
+    viewsLabel: '4,730회',
+    date: '2026-04-13',
+    duration: '52:30',
+    lang: 'en',
+    categories: ['latest', 'lakehouse'],
+    tags: ['공식 채널', 'DuckLake v1.0', '아키텍처']
+  },
+  {
+    id: 'LUHvc2cMvwA',
+    title: '데이터 분석계의 신성, DuckDB를 알아보자',
+    koSummary: '별도 서버 운영 없이 다양한 언어에서 대용량 데이터를 분석할 수 있는 DuckDB의 매력과 실무 적용 포인트를 한국어로 쉽고 깊게 해설합니다.',
+    channel: '데이터홀릭',
+    views: 1786,
+    viewsLabel: '1,786회',
+    date: '2023-08-04',
+    duration: '52:43',
+    lang: 'ko',
+    categories: ['korean', 'beginner'],
+    tags: ['한국어', '입문', '팟캐스트']
+  },
+  {
+    id: 'rvEw8VAlb2o',
+    title: '1BRC(10억행 도전) DuckDB로 해보기',
+    koSummary: '유명한 10억 행 처리 챌린지(One Billion Row Challenge)를 복잡한 Java 튜닝 대신 DuckDB SQL 한 줄로 얼마나 빠르게 풀 수 있는지 직접 실험합니다.',
+    channel: '최범균',
+    views: 1696,
+    viewsLabel: '1,696회',
+    date: '2024-08-01',
+    duration: '08:15',
+    lang: 'ko',
+    categories: ['korean', 'popular'],
+    tags: ['한국어', '1BRC', '성능 실험']
+  },
+  {
+    id: 'ts3Q0B_OP94',
+    title: '데이터 분석가는 모르면 안되는 DB, Duck DB에 대하여 알아보자!',
+    koSummary: 'R 및 데이터 분석 워크플로우에서 DuckDB가 왜 필수 도구로 자리 잡았는지 라이브 시연과 함께 자세히 소개하는 한국어 강의입니다.',
+    channel: '슬기로운통계생활',
+    views: 1081,
+    viewsLabel: '1,081회',
+    date: '2024-09-05',
+    duration: '1:18:02',
+    lang: 'ko',
+    categories: ['korean', 'beginner'],
+    tags: ['한국어', 'R', '데이터 분석']
+  },
+  {
+    id: 'jfKqGGR1TZ8',
+    title: 'EPL과 유튜브 데이터로 배우는 DuckDB 3장',
+    koSummary: '실제 EPL 축구 및 유튜브 데이터셋을 활용해 DuckDB SQL 실전 분석 기법을 단계별로 따라 해보는 2026년 한국어 강의입니다.',
+    channel: '데이터 과학자를 위한 도구상자',
+    views: 39,
+    viewsLabel: '39회',
+    date: '2026-05-04',
+    duration: '38:12',
+    lang: 'ko',
+    categories: ['korean', 'latest'],
+    tags: ['한국어', '2026 최신', '실습']
+  }
+];

@@ -23,6 +23,7 @@
         </p>
         <div class="page-hero-actions">
           <a class="btn btn-primary btn-sm" data-codespace-link target="_blank" rel="noopener">☁️ GitHub Codespaces로 바로 실습하기 ↗</a>
+          <a class="btn btn-secondary btn-sm" href="videos.html">🎬 유튜브 영상 강의 (최신·인기) →</a>
           <a class="btn btn-secondary btn-sm" data-repo-path="/issues/new?template=study-proposal.yml" target="_blank" rel="noopener">🎓 스터디·워크숍 제안하기</a>
         </div>
       </div>
@@ -40,6 +41,28 @@
         </div>
 
         <div class="grid-2" id="tracks-grid"></div>
+      </div>
+    </section>
+
+
+    <!-- YouTube Video Highlight Section -->
+    <section class="section section-subtle" id="youtube-videos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">YouTube Video Learning</span>
+            <h2 class="section-title">🎬 유튜브로 배우는 DuckDB (최신 · 조회수 인기 TOP)</h2>
+            <p class="section-desc">
+              조회수 55만+ 인기 입문 영상부터 2026년 DuckDB 2.0 · Quack · DuckLake 최신 강연, 한국어 튜토리얼까지 엄선했습니다.
+              영상을 클릭하면 전용 플레이어 페이지에서 바로 시청할 수 있습니다.
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="btn btn-secondary btn-sm" href="videos.html?cat=korean">🇰🇷 한국어 강의</a>
+            <a class="btn btn-primary btn-sm" href="videos.html">전체 영상 라이브러리 (13편) →</a>
+          </div>
+        </div>
+        <div class="grid-3" id="edu-videos-grid"></div>
       </div>
     </section>
 
@@ -235,6 +258,7 @@ duckdb -c ".read labs/03_ducklake_iceberg.sql"</code></pre>
   <footer id="site-footer"></footer>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/videos-data.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/github-api.js"></script>
   <script src="assets/js/giscus.js?v=2"></script>
@@ -261,6 +285,34 @@ duckdb -c ".read labs/03_ducklake_iceberg.sql"</code></pre>
           </div>
         </article>
       `).join('');
+      const featuredIds = ['uHm6FEb2Re4', 'NLdS5fHANHs', 'ZX5FdqzGT1E', '9s4n_j-Uv1k', 'LUHvc2cMvwA', 'rvEw8VAlb2o'];
+      const allVideos = window.DUCKDB_VIDEOS || [];
+      const featured = featuredIds.map(id => allVideos.find(v => v.id === id)).filter(Boolean);
+      const vidGrid = document.getElementById('edu-videos-grid');
+      if (vidGrid && featured.length) {
+        vidGrid.innerHTML = featured.map(v => `
+          <a class="card card-interactive video-card" href="videos.html?v=${v.id}" style="padding: 0; overflow: hidden;">
+            <div class="video-thumb">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title.replace(/"/g, '&quot;')}" loading="lazy">
+              <span class="video-play-badge">▶ 시청하기</span>
+              <span class="video-duration">${v.duration}</span>
+            </div>
+            <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+              <div class="card-meta">
+                <span class="tag tag-yellow">👁 ${v.viewsLabel}</span>
+                <span>${v.date}</span>
+                <span class="tag">${v.lang === 'ko' ? '한국어' : 'EN'}</span>
+              </div>
+              <h3 style="font-size: 16px;">${v.title}</h3>
+              <p style="font-size: 13.5px;">${v.koSummary}</p>
+              <div class="card-footer">
+                <span style="font-size: 12.5px; color: var(--text-muted);">${v.channel}</span>
+                <span>바로 재생 →</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+      }
     });
   </script>
 </body>

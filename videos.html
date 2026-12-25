@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브 영상 강의 (최신 · 인기) — DuckDB Korea UGC</title>
+  <meta name="description" content="DuckDB 관련 유튜브 최신 영상(2.0 LTS, Quack, DuckLake)과 조회수 인기 TOP 튜토리얼, 한국어 강의를 한곳에서 바로 시청하세요.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-announcement"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <a href="index.html">홈</a>
+          <span>/</span>
+          <a href="education.html">교육·스터디</a>
+          <span>/</span>
+          <strong style="color: var(--text);">유튜브 영상 라이브러리</strong>
+        </div>
+        <span class="section-kicker">YouTube Video Library</span>
+        <h1>🎬 DuckDB 유튜브 영상 강의 (최신 · 인기 TOP)</h1>
+        <p>
+          YouTube에서 검증된 <strong>조회수 인기 TOP 입문 강의</strong>, <strong>2026년 최신 DuckDB 2.0 · Quack · DuckLake 심층 영상</strong>,
+          그리고 <strong>한국어 튜토리얼</strong>을 엄선했습니다. 카드를 클릭하면 페이지 안에서 바로 시청할 수 있습니다.
+        </p>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" href="#player-stage">바로 시청하기 ↓</a>
+          <a class="btn btn-secondary btn-sm" href="education.html">← 교육·스터디 커리큘럼</a>
+          <a class="btn btn-secondary btn-sm" data-repo-path="/issues/new?template=news-tip.yml" target="_blank" rel="noopener">📹 좋은 DuckDB 영상 제보하기 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Embedded Video Player -->
+    <section class="section section-subtle" id="player-stage">
+      <div class="container">
+        <div class="video-stage">
+          <div class="video-player-box" id="active-video-frame"></div>
+          <div class="card" style="justify-content: space-between;">
+            <div>
+              <div class="card-meta" id="active-video-meta" style="margin-bottom: 10px;"></div>
+              <h2 id="active-video-title" style="margin: 0 0 12px; font-size: 22px; line-height: 1.35;"></h2>
+              <p id="active-video-summary" style="font-size: 15px; line-height: 1.7;"></p>
+              <div id="active-video-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;"></div>
+            </div>
+            <div class="card-footer" style="margin-top: 20px;">
+              <span id="active-video-channel" style="color: var(--text-muted);"></span>
+              <a id="active-video-yt-link" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable & Sortable Video Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="video-filters">
+            <button type="button" class="filter-pill active" data-cat="all">전체 영상</button>
+            <button type="button" class="filter-pill" data-cat="popular">🔥 조회수 인기 TOP</button>
+            <button type="button" class="filter-pill" data-cat="latest">🆕 2026 최신 (2.0 · DuckLake)</button>
+            <button type="button" class="filter-pill" data-cat="korean">🇰🇷 한국어 강의</button>
+            <button type="button" class="filter-pill" data-cat="beginner">🌱 입문 · 튜토리얼</button>
+            <button type="button" class="filter-pill" data-cat="lakehouse">🏗️ 레이크하우스 · 심화</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <select id="video-sort" class="search-input" style="min-width: 150px; cursor: pointer;" aria-label="정렬 기준">
+              <option value="views">조회수 높은순</option>
+              <option value="date">최신 등록순</option>
+            </select>
+            <input type="search" id="video-search" class="search-input" placeholder="영상 제목·채널·키워드 검색...">
+          </div>
+        </div>
+
+        <div class="grid-3" id="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- Giscus Discussion -->
+    <section class="section section-subtle" id="discussions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">GitHub Discussions · Giscus</span>
+            <h2 class="section-title">추천 영상 제보 &amp; 시청 후기</h2>
+            <p class="section-desc">도움이 된 DuckDB 영상이나 한국어 스터디 녹화본이 있다면 댓글로 공유해 주세요.</p>
+          </div>
+        </div>
+        <div id="giscus-thread" class="giscus">
+          <script src="https://giscus.app/client.js"
+                  data-repo="duckdbkorea/duckdbkorea.github.com"
+                  data-repo-id="R_kgDOWgR6WA"
+                  data-category="General"
+                  data-category-id="DIC_kwDOWgR6WM4DOUSx"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="ko"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/videos-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/github-api.js"></script>
+  <script src="assets/js/giscus.js?v=2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const videos = window.DUCKDB_VIDEOS || [];
+      const gridEl = document.getElementById('video-grid');
+      const filterEl = document.getElementById('video-filters');
+      const sortEl = document.getElementById('video-sort');
+      const searchEl = document.getElementById('video-search');
+
+      let currentCat = 'all';
+      let activeId = videos[0]?.id;
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('v') && videos.some(v => v.id === params.get('v'))) {
+        activeId = params.get('v');
+      }
+      if (params.get('cat')) {
+        currentCat = params.get('cat');
+      }
+
+      function loadPlayer(video, autoScroll) {
+        if (!video) return;
+        activeId = video.id;
+        const embedUrl = `https://www.youtube.com/embed/${video.id}?rel=0`;
+        document.getElementById('active-video-frame').innerHTML = `
+          <iframe
+            src="${embedUrl}"
+            title="${video.title.replace(/"/g, '&quot;')}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>`;
+        document.getElementById('active-video-meta').innerHTML = `
+          <span class="tag tag-yellow">👁 조회수 ${video.viewsLabel}</span>
+          <span class="tag">${video.date}</span>
+          <span class="tag tag-blue">${video.duration}</span>
+          <span class="tag">${video.lang === 'ko' ? '🇰🇷 한국어' : '🌐 영문'}</span>
+        `;
+        document.getElementById('active-video-title').textContent = video.title;
+        document.getElementById('active-video-summary').textContent = video.koSummary;
+        document.getElementById('active-video-tags').innerHTML = video.tags.map(t => `<span class="tag">${t}</span>`).join('');
+        document.getElementById('active-video-channel').textContent = '채널: ' + video.channel;
+        document.getElementById('active-video-yt-link').href = `https://www.youtube.com/watch?v=${video.id}`;
+
+        // Highlight active card
+        gridEl.querySelectorAll('[data-vid]').forEach(el => {
+          el.classList.toggle('video-card-active', el.dataset.vid === activeId);
+        });
+
+        if (autoScroll) {
+          document.getElementById('player-stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderGrid() {
+        const q = searchEl.value.trim().toLowerCase();
+        const sortBy = sortEl.value;
+
+        let list = videos.filter(v => {
+          const catOk = currentCat === 'all' || v.categories.includes(currentCat);
+          const qOk = !q || (v.title + ' ' + v.koSummary + ' ' + v.channel + ' ' + v.tags.join(' ')).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        list = list.slice().sort((a, b) => {
+          if (sortBy === 'date') return b.date.localeCompare(a.date);
+          return b.views - a.views;
+        });
+
+        if (!list.length) {
+          gridEl.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center;">조건에 맞는 영상이 없습니다.</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = list.map(v => `
+          <article class="card card-interactive video-card ${v.id === activeId ? 'video-card-active' : ''}" data-vid="${v.id}" style="cursor: pointer; padding: 0; overflow: hidden;">
+            <div class="video-thumb">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title.replace(/"/g, '&quot;')}" loading="lazy">
+              <span class="video-play-badge">▶ 재생</span>
+              <span class="video-duration">${v.duration}</span>
+            </div>
+            <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+              <div class="card-meta">
+                <span class="tag tag-yellow">👁 ${v.viewsLabel}</span>
+                <span>${v.date}</span>
+                <span class="tag">${v.lang === 'ko' ? '한국어' : 'EN'}</span>
+              </div>
+              <h3 style="font-size: 16.5px;">${v.title}</h3>
+              <p style="font-size: 13.5px;">${v.koSummary}</p>
+              <div class="card-footer">
+                <span style="font-size: 12.5px; color: var(--text-muted);">${v.channel}</span>
+                <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" onclick="event.stopPropagation()">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      filterEl.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === currentCat);
+      });
+
+      filterEl.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        currentCat = btn.dataset.cat;
+        filterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderGrid();
+      });
+
+      sortEl.addEventListener('change', renderGrid);
+      searchEl.addEventListener('input', renderGrid);
+
+      gridEl.addEventListener('click', e => {
+        const card = e.target.closest('[data-vid]');
+        if (!card) return;
+        const found = videos.find(v => v.id === card.dataset.vid);
+        if (found) loadPlayer(found, true);
+      });
+
+      renderGrid();
+      loadPlayer(videos.find(v => v.id === activeId) || videos[0], false);
+    });
+  </script>
+</body>
+</html>
