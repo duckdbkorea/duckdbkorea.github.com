@@ -211,7 +211,23 @@ duckdb -c ".read labs/03_ducklake_iceberg.sql"</code></pre>
             <p class="section-desc">실습 중 막히는 쿼리나 Codespaces 환경 질문을 남겨주시면 커뮤니티 멤버들이 답변해 드립니다.</p>
           </div>
         </div>
-        <div id="giscus-thread"></div>
+        <div id="giscus-thread" class="giscus">
+          <script src="https://giscus.app/client.js"
+                  data-repo="duckdbkorea/duckdbkorea.github.com"
+                  data-repo-id="R_kgDOWgR6WA"
+                  data-category="General"
+                  data-category-id="DIC_kwDOWgR6WM4DOUSx"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="preferred_color_scheme"
+                  data-lang="ko"
+                  crossorigin="anonymous"
+                  async>
+          </script>
+        </div>
       </div>
     </section>
   </main>
@@ -221,8 +237,7 @@ duckdb -c ".read labs/03_ducklake_iceberg.sql"</code></pre>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/github-api.js"></script>
-  <script src="assets/js/giscus-config.js"></script>
-  <script src="assets/js/giscus.js"></script>
+  <script src="assets/js/giscus.js?v=2"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const tracks = window.DUCKDB_KR_DATA.educationTracks;
